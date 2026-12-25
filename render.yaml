@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: snooker-club-management
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: snooker-data
+      mountPath: /opt/render/project/src/db
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OWNER_USER
+        value: owner
+      - key: OWNER_PASSWORD
+        sync: false
